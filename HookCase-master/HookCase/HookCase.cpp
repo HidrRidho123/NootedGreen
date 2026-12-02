@@ -16913,8 +16913,8 @@ uint32_t AppleInteePortHAL::probePortMode()
     // Register selection by platform:
     //   ICL  (AppleIntelFramebufferController path): 0xC4030 (ICL_SHOTPLUG_CTL_DDI)
     //   TGL:                                         0x44470
-    //   ADL-P / RPL-P:                               0x1638a0
-    uint32_t registerValue = callback->readReg32(0x1638a0); // ADL-P/RPL-P
+    //   ADL-P / RPL-P:                               0x44470
+    uint32_t registerValue = callback->readReg32(0x44470); // ADL-P/RPL-P
         
         PortMode mode = kPortModeInvalid;
         uint32_t portType = *getMember<uint32_t*>(this, 0x548);
@@ -17105,8 +17105,8 @@ uint32_t AppleIntelPortHAL::probePortMode()
     // Register selection by platform:
     //   ICL  (AppleIntelFramebufferController path): 0xC4030 (ICL_SHOTPLUG_CTL_DDI)
     //   TGL:                                         0x44470
-    //   ADL-P / RPL-P:                               0x1638a0
-    uint32_t registerValue = callback->readReg32(0x1638a0); // ADL-P/RPL-P
+    //   ADL-P / RPL-P:                               0x44470
+    uint32_t registerValue = callback->readReg32(0x44470); // ADL-P/RPL-P
         
         PortMode mode = kPortModeInvalid;
         uint32_t portType = *getMember<uint32_t*>(this, 0x548);
