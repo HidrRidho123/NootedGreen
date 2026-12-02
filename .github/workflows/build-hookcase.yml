@@ -1,0 +1,22 @@
+name: Build HookCase
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Build HookCase
+        run: |
+          cd HookCase-master
+          xcodebuild -project HookCase.xcodeproj -configuration Release ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HookCase-Release
+          path: HookCase-master/build/Release/HookCase.kext
